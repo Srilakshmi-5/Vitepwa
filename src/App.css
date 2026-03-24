@@ -40,3 +40,12 @@
 .read-the-docs {
   color: #888;
 }
+body {
+  font-family: Arial;
+  text-align: center;
+}
+
+button {
+  padding: 10px;
+  font-size: 16px;
+}
