@@ -1,19 +1,25 @@
 import { useState } from 'react'
 
 export default function App() {
-  const [activity, setActivity] = useState('')
+  const [price, setPrice] = useState(null)
 
-  const fetchActivity = async () => {
-    const res = await fetch('https://www.boredapi.com/api/activity')
+  const getCrypto = async () => {
+    const res = await fetch(
+      'https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=inr'
+    )
     const data = await res.json()
-    setActivity(data.activity)
+    setPrice(data.bitcoin.inr)
   }
 
   return (
     <div>
-      <h1>Activity App</h1>
-      <button onClick={fetchActivity}>Get Activity</button>
-      <p>{activity}</p>
+      <h1>Crypto Price App</h1>
+
+      <button onClick={getCrypto}>
+        Get Bitcoin Price
+      </button>
+
+      {price && <h2>₹ {price}</h2>}
     </div>
   )
 }
